@@ -1,0 +1,5 @@
+FROM node:18.19.1-alpine
+WORKDIR /app
+COPY . .
+RUN npm install
+CMD npm start
