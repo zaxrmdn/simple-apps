@@ -16,6 +16,18 @@ pipeline {
                 '''
             }
         }
+
+        stage('Create ENV') {
+            steps {
+                withCredentials([
+                    file(credentialsId: 'unit-test-credential', variable: 'ENV_FILE')
+                ]) {
+                    sh '''
+                        cp "$ENV_FILE" apps/.env
+                    '''
+                }
+            }
+        }
         
         stage('Testing') {
             steps {
