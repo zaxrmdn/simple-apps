@@ -51,6 +51,13 @@ pipeline {
                 '''
             }
         }
+
+        stage('Approval') {
+            steps {
+                input message: 'Yakin Deploy production? Cek dulu gan', ok:'Deploy bossku!'
+            }
+        }
+
         
         stage('Deploy') {
             steps {
