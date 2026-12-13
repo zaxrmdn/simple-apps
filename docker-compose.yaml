@@ -6,10 +6,10 @@ services:
     expose:
       - "3000"
     environment:
-      - DB_NAME=training
-      - DB_HOST=db
-      - DB_USER=peserta
-      - DB_PASS=password
+      - DB_NAME==$(APPS_DB)
+      - DB_HOST=#(APPS_DB_HOST)
+      - DB_USER==$(APPS_DB_USER)
+      - DB_PASS==$(APPS_DB_PASSWORD)
       - APP_PORT=3000
     links:
       - db
@@ -24,10 +24,10 @@ services:
     expose:
       - "3306"
     environment:
-      - MYSQL_ROOT_PASSWORD=password
-      - MYSQL_DATABASE=training
-      - MYSQL_USER=peserta
-      - MYSQL_PASSWORD=password
+      - MYSQL_ROOT_PASSWORD=$(APPS_DB_PASSWORD)
+      - MYSQL_DATABASE=$(APPS_DB)
+      - MYSQL_USER=$(APPS_DB_USER)
+      - MYSQL_PASSWORD=$(APPS_DB_PASSWORD)
     volumes:
       - ./apps/database/:/docker-entrypoint-initdb.d
       - db-data:/var/lib/mysql
